@@ -2,7 +2,7 @@
   padding: 0.25rem 1rem;
   border-radius: 999px;
   appearance: none;
-  color: white;
+  color: var(--button-text);
   background: var(--button-bg);
   font-size: 1rem;
   border: none;
@@ -52,7 +52,7 @@
 .photo,
 .vidplayer__video,
 .compare {
-  border: solid 10px white;
+  border: solid 10px var(--photo-frame);
   box-shadow: 3px 3px 10px var(--shadow-color);
   box-shadow: var(--photo-shadow);
   user-select: none;
@@ -65,7 +65,7 @@ button:has(> .photo) {
   padding: 0;
   border: none;
   outline-offset: 1px;
-  background-color: white;
+  background-color: var(--photo-frame);
 }
 
 .photo {

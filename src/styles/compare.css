@@ -82,8 +82,7 @@
   .toggle__one,
   .toggle__two {
     user-select: none;
-    color: #fffaee;
-    color: white;
+    color: var(--button-text);
 
     text-align: center;
     z-index: 1;
@@ -93,13 +92,13 @@
 
   &:not(:has(:checked)) {
     .toggle__one {
-      color: black;
+      color: var(--toggle-selected-text);
     }
   }
 
   &:has(:checked) {
     .toggle__two {
-      color: black;
+      color: var(--toggle-selected-text);
     }
   }
 

@@ -22,7 +22,7 @@ html.modal-open {
 h1,
 h2,
 h3 {
-  font-family: "Arial Black", Verdana, sans-serif;
+  font-family: var(--font-heading);
   color: var(--heading-color);
 }
 
@@ -56,7 +56,7 @@ body {
   color: var(--text-color);
 
   background-attachment: fixed;
-  font-family: Trebuchet, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: var(--font-size-body);
 
   /* space for header */

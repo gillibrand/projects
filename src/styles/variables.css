@@ -1,6 +1,9 @@
 :root {
   color-scheme: light;
 
+  --font-heading: "Arial Black", Verdana, sans-serif;
+  --font-body: "Figtree", Helvetica, Arial, sans-serif;
+
   --scroll-spacer: 0px;
 
   --yellow: #ffc53e;
@@ -22,11 +25,16 @@
   --button-bg-hover: #a5894d;
   --button-bg-active: #bd9e5c;
   --button-bg-light: var(--light-yellow);
+  --button-text: white;
+  --toggle-selected-text: black;
 
   --dash-color: #a5894d;
 
   --shadow-color: rgba(0, 0, 0, 0.5);
   --photo-shadow: 3px 3px 15px var(--shadow-color);
+  --photo-frame: white;
+
+  --link-underline: currentColor;
 
   --nav-hover: #fcd57b;
   --nav-selected: #fedf9c;
@@ -82,53 +90,54 @@ html.theme-light {
   --photo-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.25);
 }
 
+/* Bright at night: the same yellow, but as lamplight on warm brown */
 html.theme-dark {
   color-scheme: dark;
 
-  --bg-color: #3c3c3c;
-  --text-color: #d0d0d0;
-  --text-color-light: #b0b0b0;
+  --bg-color: #1f1910;
+  --body-gradient: radial-gradient(#3d2f17, var(--bg-color));
+
+  --text-color: #e8dcc4;
+  --text-color-light: #b8a88a;
+  --heading-color: var(--yellow);
+  --link-underline: var(--yellow);
   --focus-color: white;
-  --body-gradient: none;
-  --blue: #3b6cdb;
-  --border-color: #d6d6d6;
-  --heading-color: #d6d6d6;
 
-  --nav-hover: #4d4d4d;
+  --border-color: #7d6230;
+  --hamburger-bg: var(--yellow);
 
-  --nav-selected: var(--blue);
-  --nav-selected-text-color: white;
+  --nav-hover: #45361c;
+  --nav-selected: var(--yellow);
+  --nav-selected-text-color: black;
 
-  .navmenu__entry {
-    &:active {
-      color: var(--nav-selected-text-color);
-    }
+  --button-bg: var(--yellow);
+  --button-bg-hover: #ffd775;
+  --button-bg-active: #e6ab24;
+  --button-bg-light: var(--bg-color);
+  --button-text: black;
+  --toggle-selected-text: var(--yellow);
+
+  --photo-frame: #4a3a1f;
+  --photo-shadow: 3px 3px 20px rgba(0, 0, 0, 0.6);
+
+  .navmenu__entry:active,
+  .navmenu__entry.is-selected {
+    /* white doesn't show up on yellow */
+    --focus-color: black;
+    color: var(--nav-selected-text-color);
   }
-
-  .navmenu__entry::before {
-    display: none;
-  }
-
-  .navmenu__entry::after {
-    border-radius: 999px;
-    display: none;
-  }
-
-  --button-bg: var(--blue);
-  --button-bg-light: white;
-  --button-bg-hover: #1f5fcf;
-  --button-bg-active: #1a52b5;
-
-  --photo-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.25);
-
-  --hamburger-bg: var(--border-color);
 
   label,
   .label {
-    color: #d6d6d6;
+    color: var(--text-color);
+  }
+
+  /* the button icons are white images */
+  .vidplayer__button img {
+    filter: brightness(0);
   }
 
   #jay-head-dark {
-    filter: drop-shadow(3px 5px 10px rgba(0, 0, 0, 0.75));
+    filter: drop-shadow(0 0 16px rgba(255, 197, 62, 0.45));
   }
 }
