@@ -7,17 +7,27 @@
   <link rel="stylesheet" href="./src/styles/index.css" />
   <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
   <title>Jay / Projects</title>
+  <meta name="theme-color" content="#ffc53e" />
+  <script>
+    // Set the theme before first paint to avoid a flash. Keep in sync with theme.ts
+    (function () {
+      let theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (e) {
+        // storage is blocked, so use the OS setting
+      }
+      if (!["theme-bright", "theme-light", "theme-dark"].includes(theme)) {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "theme-dark" : "theme-bright";
+      }
+      document.documentElement.classList.add(theme);
+    })();
+  </script>
   <script src="src/index.ts" type="module"></script>
   <link rel="me" href="https://mastodon.social/@gillibrand" />
 </head>
 
 <body>
-  <script>
-    (function () {
-      let theme = localStorage.getItem("theme") || "theme-bright";
-      document.body.classList.add(theme);
-    })();
-  </script>
   <header>
     <div class="inner-header">
       <button class="hamburger" id="hamburger" aria-label="toggle navigation" aria-controls="sidebar"
@@ -43,9 +53,10 @@
           <img src="images/sun.svg" alt="" class="bright-only" />
           <img src="images/sun-filled.svg" alt="" class="light-only" />
           <img src="images/moon.svg" alt="" class="dark-only" />
-          Theme
+          <span>Theme<span aria-hidden="true">: <span id="theme-name">Auto</span></span></span>
           <select id="theme-select">
-            <option value="theme-bright" selected>Bright</option>
+            <option value="auto" selected>Auto</option>
+            <option value="theme-bright">Bright</option>
             <option value="theme-light">Light</option>
             <option value="theme-dark">Dark</option>
           </select>

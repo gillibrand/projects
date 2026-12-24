@@ -24,8 +24,11 @@
 }
 
 .text-input {
+  /* let it shrink with its container instead of using the default input width */
+  width: 100%;
   border-radius: 0;
   background-color: rgba(255 255 255 / 0.8);
+  color: black;
   border: solid 2px var(--border-color);
   padding: 0.1255rem 0.25rem;
 
@@ -37,12 +40,12 @@
 
 .mini-form {
   display: grid;
-  grid-template-columns: 40ch min-content;
+  grid-template-columns: minmax(0, 40ch) min-content;
   gap: 1rem;
   align-items: stretch;
 
   @media (width <= 768px) {
-    grid-template-columns: auto min-content;
+    grid-template-columns: minmax(0, 1fr) min-content;
   }
 }
 
@@ -90,12 +93,17 @@ button:has(> .photo) {
 .skill-grid {
   font-size: 1rem;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.5rem 1rem;
 
   dt,
   dd {
     margin: 0;
+  }
+
+  dd {
+    /* wrap long URLs on small screens */
+    overflow-wrap: break-word;
   }
 
   dt {

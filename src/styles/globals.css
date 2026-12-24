@@ -153,7 +153,7 @@ main figcaption {
 }
 
 *:focus-visible {
-  outline: solid 2px black;
+  outline: solid 2px var(--focus-color);
 }
 
 footer {

@@ -104,7 +104,7 @@
   }
 
   &:focus-within:has(:focus-visible) {
-    outline: solid 2px black;
+    outline: solid 2px var(--focus-color);
   }
 
   .toggle__checkbox {

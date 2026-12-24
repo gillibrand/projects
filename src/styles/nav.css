@@ -158,17 +158,6 @@ header {
   opacity: 0.5;
 }
 
-body.dark {
-  .navmenu__entry:hover::before,
-  .navmenu__entry:active::before {
-    opacity: 1;
-  }
-
-  .navmenu__entry.is-selected::before {
-    opacity: 0;
-  }
-}
-
 .navmenu__entry {
   text-decoration: none;
   color: var(--text-color);
@@ -216,7 +205,7 @@ body.dark {
     outline: none;
     span {
       /* span is just there to show the outline since the parent a is clipped to a shape */
-      outline: solid 2px black;
+      outline: solid 2px var(--focus-color);
     }
   }
 
