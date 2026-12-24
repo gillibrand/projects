@@ -4,12 +4,13 @@
   background-color: white;
   cursor: pointer;
 
-  & > * {
+  &>* {
     position: relative;
     grid-column: 1 / 1;
     grid-row: 1 / 1;
 
     transition: all ease 200ms;
+
     @media (prefers-reduced-motion) {
       transition: none;
     }
@@ -27,12 +28,12 @@
 }
 
 .compare--checked {
-  & > :first-child {
+  &> :first-child {
     opacity: 0;
     transform: translateX(-10rem);
   }
 
-  & > :last-child {
+  &> :last-child {
     z-index: 1;
     opacity: 1;
     transform: translateX(0);
@@ -103,7 +104,8 @@
   }
 
   &:focus-within:has(:focus-visible) {
-    outline: solid 2px var(--focus-color);
+    outline: solid 3px var(--focus-color);
+    outline-offset: 2px;
   }
 
   .toggle__checkbox {

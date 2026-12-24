@@ -12,26 +12,28 @@
   --dark-gray: #252323;
 
   --bg-color: var(--yellow);
-  --body-gradient: radial-gradient(#f9cf6c, var(--yellow));
+  /* sun in the top right */
+  --body-gradient: radial-gradient(circle at 85% 0%, #ffd673, var(--yellow) 65%);
 
   --text-color: black;
   --text-color-light: #664f1b;
   --heading-color: black;
   --focus-color: black;
 
-  --border-color: var(--mustard-yellow);
+  --border-color: #d6931a;
 
-  --button-bg: #7d6739;
-  --button-bg-hover: #a5894d;
-  --button-bg-active: #bd9e5c;
-  --button-bg-light: var(--light-yellow);
+  --button-bg: var(--dark-gray);
+  --button-bg-hover: #4d4026;
+  --button-bg-active: #665533;
+  --button-bg-light: var(--yellow);
   --button-text: white;
   --toggle-selected-text: black;
 
   --dash-color: #a5894d;
 
   --shadow-color: rgba(0, 0, 0, 0.5);
-  --photo-shadow: 3px 3px 15px var(--shadow-color);
+  /* hard edged, like midday sun, with a 1px outline around the white frame */
+  --photo-shadow: 0 0 0 1px var(--border-color), 8px 8px 0 var(--border-color);
   --photo-frame: white;
 
   --link-underline: currentColor;
@@ -54,40 +56,22 @@
   --cc-custom-color: white;
 }
 
+/* Same as Bright, but blue on white */
 html.theme-light {
   --bg-color: #f9f9f9;
   --body-gradient: none;
-  --blue: #286de3;
-  --border-color: #d6d6d6;
-  --heading-color: #333;
+
   --text-color-light: #595959;
+  --heading-color: #333;
 
-  --nav-hover: #e4e4e4;
+  --border-color: #9db9ee;
 
-  --nav-selected: var(--blue);
-  --nav-selected-text-color: white;
+  --nav-hover: #e6eefd;
+  --nav-selected: #cddefc;
 
-  .navmenu__entry {
-    &:active {
-      color: var(--nav-selected-text-color);
-    }
-  }
-
-  .navmenu__entry::before {
-    display: none;
-  }
-
-  .navmenu__entry::after {
-    border-radius: 999px;
-    display: none;
-  }
-
-  --button-bg: var(--blue);
-  --button-bg-light: white;
-  --button-bg-hover: #1f5fcf;
-  --button-bg-active: #1a52b5;
-
-  --photo-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.25);
+  --button-bg-hover: #45464d;
+  --button-bg-active: #5f616b;
+  --button-bg-light: #b5cdfb;
 }
 
 /* Bright at night: the same yellow, but as lamplight on warm brown */
@@ -119,13 +103,6 @@ html.theme-dark {
 
   --photo-frame: #4a3a1f;
   --photo-shadow: 3px 3px 20px rgba(0, 0, 0, 0.6);
-
-  .navmenu__entry:active,
-  .navmenu__entry.is-selected {
-    /* white doesn't show up on yellow */
-    --focus-color: black;
-    color: var(--nav-selected-text-color);
-  }
 
   label,
   .label {

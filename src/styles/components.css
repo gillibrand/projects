@@ -11,7 +11,8 @@
   white-space: nowrap;
   min-width: 5rem;
 
-  /* outline-offset: 1px; */
+  /* gap so the focus ring stands out when it's the same color as the button */
+  outline-offset: 2px;
   outline-width: 3px;
 
   &:hover {
@@ -44,7 +45,7 @@
   gap: 1rem;
   align-items: stretch;
 
-  @media (width <= 768px) {
+  @media (width <=768px) {
     grid-template-columns: minmax(0, 1fr) min-content;
   }
 }
@@ -130,7 +131,7 @@ button:has(> .photo) {
   font-family: ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", "Oxygen Mono",
     "Ubuntu Mono", "Source Code Pro", "Fira Mono", "Droid Sans Mono", "Consolas", "Courier New", monospace;
 
-  & > * {
+  &>* {
     background-color: rgba(255, 255, 255, 0.3);
     border-radius: 0.5rem;
     padding: 0.125rem 0.75rem;

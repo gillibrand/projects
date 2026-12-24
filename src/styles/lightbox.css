@@ -44,6 +44,12 @@ dialog.lightbox {
 
   .photo {
     cursor: zoom-out;
+    /* starts and ends with the same shadow as on the page, so it matches during the animation */
+    transition: box-shadow 400ms ease;
+
+    @media (prefers-reduced-motion) {
+      transition: none;
+    }
   }
 
   &::backdrop {
@@ -54,6 +60,10 @@ dialog.lightbox {
     @media (prefers-reduced-motion) {
       transition: none;
     }
+  }
+
+  &.is-open .photo {
+    box-shadow: 0 0 0 transparent;
   }
 
   &.is-open::backdrop {

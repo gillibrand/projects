@@ -188,14 +188,15 @@ header {
     background-color: var(--nav-hover);
   }
 
-  &:active {
+  &:active,
+  &.is-selected {
+    /* the normal focus color may not show up on the selected color */
+    --focus-color: var(--nav-selected-text-color);
     background-color: var(--nav-selected);
+    color: var(--nav-selected-text-color);
   }
 
   &.is-selected {
-    background-color: var(--nav-selected);
-    color: var(--nav-selected-text-color);
-
     &::after {
       transform: scale(1);
     }
