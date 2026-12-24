@@ -45,7 +45,7 @@ h2 {
   padding-bottom: 0.25rem;
   border-bottom: solid 0.25rem var(--border-color);
 
-  @media (min-width: 768px) {
+  @media (width > 768px) {
     margin-left: -1rem;
     padding: 0 1rem 0.5rem 1rem;
   }
