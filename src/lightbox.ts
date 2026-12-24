@@ -1,14 +1,14 @@
 import { hideScrollbar, showScrollbar } from "./getScrollbarWidth";
 import { isReduceMotion } from "./isReduceMotion";
 
-// Finds all photo buttons and adds a click event listener to open the lightbox with the photo.
-// Assume the button has an image child with the class "photo".
-const photoButtons = document.querySelectorAll<HTMLButtonElement>("button:has(> .photo)");
+/** True while a lightbox photo is loading. Used to ignore extra clicks until the dialog is shown. */
+let isOpening = false;
 
-photoButtons.forEach((photoButton) => {
-  const image = photoButton.querySelector("img")!;
-  photoButton.addEventListener("click", () => {
-    openLightbox(image);
+// Finds all photos inside buttons and adds a click event listener to open the lightbox with the
+// photo. Avoids the :has() selector since it throws in older browsers.
+document.querySelectorAll<HTMLImageElement>("button > .photo").forEach((photo) => {
+  photo.closest("button")!.addEventListener("click", () => {
+    openLightbox(photo);
   });
 });
 
@@ -30,7 +30,7 @@ function htmlToDom(html: string) {
  * @param photo The HTMLImageElement for which the lightbox is being built.
  * @returns A promise that resolves to an HTMLDialogElement representing the lightbox. Used since
  *          the new photo must be loaded before the lightbox can be displayed.
- * @throws An error if the image fails to load.
+ *          Rejects if the image fails to load.
  */
 async function buildLightbox(photo: HTMLImageElement) {
   const figure = photo.closest("figure");
@@ -49,13 +49,13 @@ async function buildLightbox(photo: HTMLImageElement) {
 
   const newPhoto = lightbox.querySelector(".lightbox__photo")!;
 
-  return new Promise<HTMLDialogElement>((resolve) => {
+  return new Promise<HTMLDialogElement>((resolve, reject) => {
     newPhoto.addEventListener("load", () => {
       resolve(lightbox);
     });
 
-    newPhoto.addEventListener("error", (error) => {
-      throw new Error("img not loaded. Skipping " + photo.currentSrc);
+    newPhoto.addEventListener("error", () => {
+      reject(new Error("img not loaded. Skipping " + photo.currentSrc));
     });
   });
 }
@@ -65,8 +65,8 @@ async function buildLightbox(photo: HTMLImageElement) {
  *
  *
  * This function performs the following actions:
- * - Hides the scrollbar.
- * - Builds and displays the lightbox with the provided photo.
+ * - Builds the lightbox with the provided photo. Stops here if the photo fails to load.
+ * - Hides the scrollbar and displays the lightbox.
  * - Adds event listeners for closing the lightbox on click, swipe, cancel, and keydown events.
  * - Animates the photo into the lightbox.
  * - Hides the original photo button.
@@ -78,8 +78,20 @@ async function buildLightbox(photo: HTMLImageElement) {
  * @returns A promise that resolves when the lightbox is fully opened and animated.
  */
 async function openLightbox(photo: HTMLImageElement) {
+  if (isOpening) return;
+  isOpening = true;
+
+  let lightboxDialog: HTMLDialogElement;
+  try {
+    lightboxDialog = await buildLightbox(photo);
+  } catch (error) {
+    console.error(error);
+    return;
+  } finally {
+    isOpening = false;
+  }
+
   hideScrollbar();
-  const lightboxDialog = await buildLightbox(photo);
 
   const newPhoto = lightboxDialog.querySelector(".lightbox__photo") as HTMLElement;
   const text = lightboxDialog.querySelector(".lightbox__text")!;
