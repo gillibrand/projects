@@ -12,7 +12,7 @@ function escapeHtml(text: string | null): string {
 
   dummy.textContent = text;
   const safe = dummy.innerHTML;
-  dummy.innerHTML = "";
+  dummy.replaceChildren();
   return safe;
 }
 
@@ -27,8 +27,12 @@ function markSelected(a?: HTMLAnchorElement | HTMLHeadingElement) {
     a = document.querySelector(`[data-to="${sectionId}"]`) as HTMLAnchorElement;
   }
 
-  navmenu.querySelectorAll(".is-selected").forEach((el) => el.classList.remove("is-selected"));
+  navmenu.querySelectorAll(".is-selected").forEach((el) => {
+    el.classList.remove("is-selected");
+    el.removeAttribute("aria-current");
+  });
   a.classList.add("is-selected");
+  a.setAttribute("aria-current", "true");
 
   if ("scrollIntoViewIfNeeded" in a) {
     const aPlus = a as HTMLElement & { scrollIntoViewIfNeeded: Function };
@@ -66,7 +70,7 @@ function initNavmenu() {
 
   navmenu.innerHTML = linkFrags.join("");
 
-  navmenu.addEventListener("click", (e: MouseEvent) => {
+  navmenu.addEventListener("click", async (e: MouseEvent) => {
     const a = e.target as HTMLAnchorElement;
     if (a.nodeName !== "A") return;
     e.preventDefault();
@@ -83,7 +87,13 @@ function initNavmenu() {
       block,
     });
 
-    closeMenu();
+    // Move focus too, so the next Tab continues from the section. Must wait for the mobile menu to
+    // close since the page can't be focused while it's open.
+    await closeMenu({ restoreFocus: false });
+    if (section) {
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+    }
   });
 }
 

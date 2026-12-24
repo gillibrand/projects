@@ -135,9 +135,11 @@ img {
 .sr-only {
   position: absolute;
   width: 1px;
+  height: 1px;
   padding: 0;
   overflow: hidden;
   clip-path: circle(0);
+  white-space: nowrap;
 }
 
 main figcaption {
@@ -154,6 +156,17 @@ main figcaption {
 
 *:focus-visible {
   outline: solid 2px var(--focus-color);
+}
+
+/* Only focused by script or the skip link, to move the tab position. Not interactive. */
+main:focus-visible,
+section:focus-visible {
+  outline: none;
+}
+
+main {
+  /* compensate for fixed header in mobile view */
+  scroll-margin-top: 5rem;
 }
 
 footer {

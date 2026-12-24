@@ -67,6 +67,43 @@ dialog.lightbox {
   }
 }
 
+/* For keyboard and screen reader users, so only visible with keyboard focus. No click handler of its
+own since clicking anywhere in the lightbox closes it. */
+dialog.lightbox .lightbox__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  background-color: rgba(0 0 0 / 0.7);
+  cursor: inherit;
+
+  opacity: 0;
+  transition: opacity ease 400ms;
+
+  &::before {
+    content: "✕";
+    /* same, but not read aloud */
+    content: "✕" / "";
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  &:focus-visible {
+    outline: solid 2px white;
+  }
+}
+
+dialog.lightbox.is-open .lightbox__close:focus-visible {
+  opacity: 1;
+}
+
 .lightbox__text {
   transition: opacity ease 400ms;
   padding-inline: 1rem;

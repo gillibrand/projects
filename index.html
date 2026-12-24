@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="./src/styles/index.css" />
   <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
   <title>Jay / Projects</title>
+  <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffc53e" />
   <script>
     // Set the theme before first paint to avoid a flash. Keep in sync with theme.ts
@@ -21,6 +22,7 @@
         theme = matchMedia("(prefers-color-scheme: dark)").matches ? "theme-dark" : "theme-bright";
       }
       document.documentElement.classList.add(theme);
+      document.querySelector('meta[name="color-scheme"]').content = theme === "theme-dark" ? "dark" : "light";
     })();
   </script>
   <script src="src/index.ts" type="module"></script>
@@ -28,6 +30,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header>
     <div class="inner-header">
       <button class="hamburger" id="hamburger" aria-label="toggle navigation" aria-controls="sidebar"
@@ -64,7 +67,7 @@
       </nav>
     </aside>
 
-    <main>
+    <main id="content" tabindex="-1">
       <section id="me">
         <h1 data-alt="About Me" class="desktop">Jay / Projects</h1>
 
@@ -124,7 +127,7 @@
           <button>
             <img class="photo" src="images/kc-timeline-blue.png"
               srcset="images/kc-timeline-blue.png 2x, images/kc-timeline-blue.png 1x"
-              alt="Keyframe Click web app adding a point to timeline" width="828" height="501" loading="eager" />
+              alt="Keyframe Click web app adding a point to timeline" width="828" height="501" fetchpriority="high" />
           </button>
           <figcaption>Editing a CSS spring animation.</figcaption>
         </figure>
@@ -268,11 +271,12 @@
           <div class="vidplayer stack text-center">
             <div class="overlay">
               <video class="vidplayer__video" playsinline preload="none" width="300" height="190"
+                aria-label="inline delete demo"
                 poster="images/confirm-delete-button.png">
                 <source src="images/confirm-delete-button.mp4" type="video/mp4" />
                 Video not supported
               </video>
-              <img src="images/play-overlay.svg" class="vidplayer__overlay" />
+              <img src="images/play-overlay.svg" alt="" class="vidplayer__overlay" />
             </div>
             <button class="vidplayer__button button mt-2">Play</button>
           </div>
@@ -315,11 +319,12 @@
 
         <div class="vidplayer stack text-center">
           <div class="overlay">
-            <video class="vidplayer__video" playsinline preload="none" width="886" height="550" poster="images/jrs-poster.png.webp">
+            <video class="vidplayer__video" playsinline preload="none" width="886" height="550"
+              aria-label="bulk tag editor demo" poster="images/jrs-poster.png.webp">
               <source src="images/jrs-tags.mp4" type="video/mp4" />
               Video not supported
             </video>
-            <img src="images/play-overlay.svg" class="vidplayer__overlay" />
+            <img src="images/play-overlay.svg" alt="" class="vidplayer__overlay" />
           </div>
           <button class="vidplayer__button button mt-2">Play</button>
         </div>
@@ -343,7 +348,7 @@
 
       <!-- COURSE CLEAR web component -->
       <section id="course-clear">
-        <h1 data-alt="Course Clear WC">Course Clear Web Component</h1>
+        <h2 data-alt="Course Clear WC">Course Clear Web Component</h2>
 
         <!-- must load as none to avoid content flash. Removed once the JavaScript is loaded (since not open is hidden anyway) -->
         <course-clear id="cc-dialog" close-on-esc close-on-outside style="display: none">

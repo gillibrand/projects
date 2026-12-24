@@ -13,6 +13,7 @@ const players = document.querySelectorAll(".vidplayer");
 function newImg(src: string): HTMLImageElement {
   const img = document.createElement("img");
   img.src = src;
+  img.alt = "";
   return img;
 }
 
@@ -22,11 +23,13 @@ function newImg(src: string): HTMLImageElement {
  * @param {HTMLElement} button - The button element to update.
  * @param {string} text - The text to set on the button.
  * @param {HTMLImageElement} img - The image to append to the button.
+ * @param {string} videoName - Name of the video for screen readers, to tell the buttons apart.
  */
-function setButton(button: HTMLElement, text: string, img: HTMLImageElement): void {
-  button.innerHTML = "";
-  button.textContent = text;
-  button.appendChild(img);
+function setButton(button: HTMLElement, text: string, img: HTMLImageElement, videoName: string): void {
+  const srName = document.createElement("span");
+  srName.className = "sr-only";
+  srName.textContent = videoName;
+  button.replaceChildren(text, img, srName);
 }
 
 players.forEach((player) => {
@@ -34,17 +37,19 @@ players.forEach((player) => {
   const button = player.querySelector(".vidplayer__button") as HTMLButtonElement;
   const overlay = player.querySelector<HTMLElement>(".vidplayer__overlay");
 
+  const videoName = video.getAttribute("aria-label") ?? "";
+
   function played() {
     if (overlay) overlay.style.display = "none";
-    setButton(button, "Pause ", newImg(pauseUrl));
+    setButton(button, "Pause ", newImg(pauseUrl), videoName);
   }
 
   function paused() {
-    setButton(button, "Play ", newImg(playUrl));
+    setButton(button, "Play ", newImg(playUrl), videoName);
   }
 
   function ended() {
-    setButton(button, "Replay ", newImg(replayUrl));
+    setButton(button, "Replay ", newImg(replayUrl), videoName);
   }
 
   function togglePlay() {

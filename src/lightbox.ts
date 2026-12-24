@@ -43,9 +43,11 @@ async function buildLightbox(photo: HTMLImageElement) {
       width="${photo.getAttribute("width")}"
       alt="${photo.alt}">
       <p class="lightbox__text opacity-0">${caption?.textContent || ""}</p>
+      <button class="lightbox__close" type="button" aria-label="Close" autofocus></button>
     </dialog>`;
 
   const lightbox = htmlToDom(html) as HTMLDialogElement;
+  lightbox.setAttribute("aria-label", photo.alt);
 
   const newPhoto = lightbox.querySelector(".lightbox__photo")!;
 

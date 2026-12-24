@@ -9,6 +9,7 @@ const StorageKey = "theme";
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 const themeSelect = document.getElementById("theme-select") as HTMLSelectElement;
 const themeName = document.getElementById("theme-name")!;
+const colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
 const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
 function isTheme(theme: string | null): theme is Theme {
@@ -47,6 +48,8 @@ function applyChoice(choice: ThemeChoice) {
   themeSelect.value = choice;
   themeName.textContent = themeSelect.selectedOptions[0].text;
 
+  colorSchemeMeta?.setAttribute("content", theme === "theme-dark" ? "dark" : "light");
+
   // Tints the browser UI on mobile
   themeColorMeta?.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg-color").trim());
 }
@@ -58,6 +61,13 @@ themeSelect.addEventListener("change", () => {
   choice = themeSelect.value as ThemeChoice;
   applyChoice(choice);
   writeChoice(choice);
+});
+
+// Match a change made in another tab. The key is null if all storage was cleared.
+window.addEventListener("storage", (e) => {
+  if (e.key !== StorageKey && e.key !== null) return;
+  choice = readChoice();
+  applyChoice(choice);
 });
 
 // Follow the OS live, which only matters while on auto

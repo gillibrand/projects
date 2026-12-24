@@ -1,0 +1,38 @@
+/* Windows high contrast mode. The browser replaces our colors, so anything shown only with a
+background color disappears unless it uses system colors. */
+@media (forced-colors: active) {
+  .button,
+  .Details-button {
+    border: solid 1px ButtonText;
+  }
+
+  .hamburger__bar,
+  .navmenu::before,
+  label.theme-button::after {
+    background-color: CanvasText;
+  }
+
+  .navmenu__entry.is-selected {
+    --focus-color: HighlightText;
+    --nav-selected-text-color: HighlightText;
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .toggle .toggle__checkbox {
+    background-color: Highlight;
+  }
+
+  .toggle:has(:checked) .toggle__two,
+  .toggle:not(:has(:checked)) .toggle__one {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  /* the color is the content here, so keep it */
+  .color-radio {
+    --focus-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

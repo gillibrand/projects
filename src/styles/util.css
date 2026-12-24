@@ -15,6 +15,21 @@ need to turn off top-margin since it's not really after anything visual. */
   }
 }
 
+/* Hidden above the page until focused by keyboard */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: calc(var(--z-header) + 1);
+  padding: 0.5rem 1rem;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
+
 .float-right {
   float: right;
 }
